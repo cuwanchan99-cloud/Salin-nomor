@@ -1,62 +1,116 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Salin Nomor</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f4f6;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-    }
-    .card {
-      background: white;
-      padding: 30px;
-      border-radius: 15px;
-      text-align: center;
-      width: 280px;
-      box-shadow: 0 4px 15px #0002;
-    }
-    h2 { color: #222; }
-    .nomor {
-      font-size: 23px;
-      font-weight: bold;
-      margin: 25px 0;
-    }
-    button {
-      background: #16a34a;
-      color: white;
-      border: 0;
-      padding: 14px;
-      width: 100%;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salin Nomor</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 350px;
+  padding: 30px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 5px 20px #0002;
+}
+
+h2 {
+  color: #222;
+}
+
+.nomor {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 25px 0;
+  color: #111827;
+}
+
+button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  background: #15803d;
+}
+
+#pesan {
+  color: #16a34a;
+  font-size: 14px;
+  margin-top: 15px;
+}
+</style>
 </head>
+
 <body>
-  <div class="card">
-    <h2>Salin Nomor</h2>
-    <div class="nomor">083173865946</div>
-    <button onclick="salin()">SALIN NOMOR</button>
-    <p id="pesan"></p>
+
+<div class="card">
+  <h2>SALIN NOMOR</h2>
+
+  <div class="nomor">
+    083173865946
   </div>
 
-  <script>
-    function salin() {
-      navigator.clipboard.writeText("083173865946")
-        .then(() => {
-          document.getElementById("pesan").innerText =
-            "Nomor berhasil disalin!";
-        });
-    }
-  </script>
+  <button onclick="salinNomor()">
+    SALIN NOMOR
+  </button>
+
+  <p id="pesan"></p>
+</div>
+
+<script>
+function salinNomor() {
+  const nomor = "083173865946";
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(nomor)
+      .then(function() {
+        document.getElementById("pesan").innerText =
+          "Nomor berhasil disalin!";
+      })
+      .catch(function() {
+        salinAlternatif(nomor);
+      });
+  } else {
+    salinAlternatif(nomor);
+  }
+}
+
+function salinAlternatif(nomor) {
+  const input = document.createElement("textarea");
+  input.value = nomor;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand("copy");
+  input.remove();
+
+  document.getElementById("pesan").innerText =
+    "Nomor berhasil disalin!";
+}
+</script>
+
 </body>
 </html>
